@@ -6,6 +6,7 @@ import React from 'react';
 
 import { useSystemInfo } from 'hooks/useSystemInfo';
 import ListItemLink from 'components/ListItemLink';
+import { BRAND_WORDMARK } from 'themes/_base/theme';
 
 import appIcon from '@jellyfin/ux-web/icon-transparent.png';
 
@@ -22,10 +23,10 @@ const DrawerHeaderLink = () => {
                 />
             </ListItemIcon>
             <ListItemText
-                primary={systemInfo?.ServerName || 'Jellyfin'}
+                primary={systemInfo?.ServerName || 'Varro'}
                 secondary={getDisplayVersion(systemInfo?.Version)}
                 slotProps={{
-                    primary: { variant: 'h6' }
+                    primary: { variant: 'h6', sx: BRAND_WORDMARK }
                 }}
             />
         </ListItemLink>);

@@ -4,18 +4,17 @@ import React, { FC } from 'react';
 import { Link } from 'react-router-dom';
 
 import { useSystemInfo } from 'hooks/useSystemInfo';
+import { BRAND_WORDMARK } from 'themes/_base/theme';
 
 const ServerButton: FC = () => {
-    const {
-        data: systemInfo,
-        isPending
-    } = useSystemInfo();
+    const { data: systemInfo } = useSystemInfo();
 
     return (
         <Button
             variant='text'
             size='large'
             color='inherit'
+            sx={{ ...BRAND_WORDMARK, fontSize: '1.5rem' }}
             startIcon={
                 <img
                     src={icon}
@@ -30,7 +29,7 @@ const ServerButton: FC = () => {
             component={Link}
             to='/'
         >
-            {isPending ? '' : (systemInfo?.ServerName || 'Jellyfin')}
+            {systemInfo?.ServerName || 'Varro'}
         </Button>
     );
 };

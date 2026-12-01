@@ -51,7 +51,11 @@ const config = {
         modules: [
             path.resolve(__dirname, 'src'),
             path.resolve(__dirname, 'node_modules')
-        ]
+        ],
+        alias: {
+            // Varro rebrand: serve our logos instead of the Jellyfin ones
+            '@jellyfin/ux-web': path.resolve(__dirname, 'src/assets/brand')
+        }
     },
     plugins: [
         new DefinePlugin({
@@ -86,7 +90,7 @@ const config = {
                 'robots.txt',
                 {
                     from: 'touchicon*.png',
-                    context: path.resolve(__dirname, 'node_modules/@jellyfin/ux-web/favicons'),
+                    context: path.resolve(__dirname, 'src/assets/brand/favicons'),
                     to: 'favicons'
                 },
                 ...Assets.map(asset => {
