@@ -4,6 +4,7 @@ import ExpandMore from '@mui/icons-material/ExpandMore';
 import LibraryAdd from '@mui/icons-material/LibraryAdd';
 import People from '@mui/icons-material/People';
 import Settings from '@mui/icons-material/Settings';
+import WorkspacePremium from '@mui/icons-material/WorkspacePremium';
 import Collapse from '@mui/material/Collapse';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
@@ -58,6 +59,14 @@ const ServerDrawerSection = () => {
                         <Settings />
                     </ListItemIcon>
                     <ListItemText primary={globalize.translate('General')} />
+                </ListItemLink>
+            </ListItem>
+            <ListItem disablePadding>
+                <ListItemLink to='/dashboard/varro'>
+                    <ListItemIcon>
+                        <WorkspacePremium />
+                    </ListItemIcon>
+                    <ListItemText primary='Varro account' />
                 </ListItemLink>
             </ListItem>
             <ListItem disablePadding>
