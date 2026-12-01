@@ -1,5 +1,6 @@
 import Favorite from '@mui/icons-material/Favorite';
 import Home from '@mui/icons-material/Home';
+import WorkspacePremium from '@mui/icons-material/WorkspacePremium';
 import Divider from '@mui/material/Divider';
 import Icon from '@mui/material/Icon';
 import List from '@mui/material/List';
@@ -17,6 +18,7 @@ import { useUserViews } from 'hooks/api/useUserViews';
 import { useApi } from 'hooks/useApi';
 import { useWebConfig } from 'hooks/useWebConfig';
 import globalize from 'lib/globalize';
+import { SITE_URL } from 'utils/premium';
 
 import LibraryIcon from '../LibraryIcon';
 import DrawerHeaderLink from './DrawerHeaderLink';
@@ -52,6 +54,14 @@ const MainDrawerContent = () => {
                         </ListItemIcon>
                         <ListItemText primary={globalize.translate('Favorites')} />
                     </ListItemLink>
+                </ListItem>
+                <ListItem disablePadding>
+                    <ListItemButton component='a' href={SITE_URL + '#plans'} target='_blank' rel='noopener'>
+                        <ListItemIcon>
+                            <WorkspacePremium color='primary' />
+                        </ListItemIcon>
+                        <ListItemText primary='Varro Pass' />
+                    </ListItemButton>
                 </ListItem>
             </List>
 

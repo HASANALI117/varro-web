@@ -8,6 +8,7 @@ import { ActionFunctionArgs, Form, useActionData, useNavigation } from 'react-ro
 import type { NetworkConfiguration } from '@jellyfin/sdk/lib/generated-client/models/network-configuration';
 import TextField from '@mui/material/TextField/TextField';
 import Loading from 'components/loading/LoadingComponent';
+import { withPassGate } from 'components/varro/PassGate';
 import Alert from '@mui/material/Alert';
 import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
@@ -80,7 +81,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     };
 };
 
-export const Component = () => {
+const NetworkingPage = () => {
     const { data: config, isPending, isError } = useNamedConfiguration<NetworkConfiguration>(CONFIG_KEY);
     const navigation = useNavigation();
     const actionData = useActionData() as ActionData | undefined;
@@ -404,4 +405,7 @@ export const Component = () => {
     );
 };
 
-Component.displayName = 'NetworkingPage';
+NetworkingPage.displayName = 'NetworkingPage';
+
+// Varro: remote access settings need Varro Remote or Varro Pass
+export const Component = withPassGate('remote', 'Remote access', NetworkingPage);

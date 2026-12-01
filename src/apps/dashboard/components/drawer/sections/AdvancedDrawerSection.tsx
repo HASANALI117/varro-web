@@ -8,6 +8,7 @@ import ListSubheader from '@mui/material/ListSubheader';
 import React from 'react';
 
 import ListItemLink from 'components/ListItemLink';
+import { PassChip } from 'components/varro/PassGate';
 import globalize from 'lib/globalize';
 
 const AdvancedDrawerSection = () => {
@@ -25,7 +26,7 @@ const AdvancedDrawerSection = () => {
                     <ListItemIcon>
                         <Lan />
                     </ListItemIcon>
-                    <ListItemText primary={globalize.translate('TabNetworking')} />
+                    <ListItemText primary={<>{globalize.translate('TabNetworking')}<PassChip feature='remote' /></>} />
                 </ListItemLink>
             </ListItem>
             <ListItem disablePadding>
@@ -33,7 +34,7 @@ const AdvancedDrawerSection = () => {
                     <ListItemIcon>
                         <Backup />
                     </ListItemIcon>
-                    <ListItemText primary={globalize.translate('HeaderBackups')} />
+                    <ListItemText primary={<>{globalize.translate('HeaderBackups')}<PassChip feature='backup' /></>} />
                 </ListItemLink>
             </ListItem>
         </List>

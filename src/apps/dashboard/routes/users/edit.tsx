@@ -15,6 +15,7 @@ import Access from 'apps/dashboard/features/users/components/Access';
 import ParentalControl from 'apps/dashboard/features/users/components/ParentalControl';
 import Password from 'apps/dashboard/features/users/components/Password';
 import Alert from '@mui/material/Alert';
+import { PassChip, PassGate } from 'components/varro/PassGate';
 
 export const Component = () => {
     const navigate = useNavigate();
@@ -46,7 +47,7 @@ export const Component = () => {
                         <Tabs value={tab} onChange={handleTabChange}>
                             <Tab label={globalize.translate('Profile')} value={UserTab.Profile} />
                             <Tab label={globalize.translate('TabAccess')} value={UserTab.Access} />
-                            <Tab label={globalize.translate('TabParentalControl')} value={UserTab.ParentalControl} />
+                            <Tab label={<span>{globalize.translate('TabParentalControl')}<PassChip feature='parental' /></span>} value={UserTab.ParentalControl} />
                             <Tab label={globalize.translate('HeaderPassword')} value={UserTab.Password} />
                         </Tabs>
 
@@ -57,7 +58,9 @@ export const Component = () => {
                             <Access userId={user.Id || ''} />
                         )}
                         {tab == UserTab.ParentalControl && (
-                            <ParentalControl userId={user.Id || ''} />
+                            <PassGate feature='parental' title={globalize.translate('TabParentalControl')}>
+                                <ParentalControl userId={user.Id || ''} />
+                            </PassGate>
                         )}
                         {tab == UserTab.Password && (
                             <Password user={user} />

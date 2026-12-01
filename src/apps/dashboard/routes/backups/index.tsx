@@ -8,6 +8,7 @@ import Page from 'components/Page';
 import globalize from 'lib/globalize';
 import React, { useCallback, useEffect, useState } from 'react';
 import Loading from 'components/loading/LoadingComponent';
+import { withPassGate } from 'components/varro/PassGate';
 import Alert from '@mui/material/Alert';
 import List from '@mui/material/List';
 import CreateBackupForm from 'apps/dashboard/features/backups/components/CreateBackupForm';
@@ -26,7 +27,7 @@ import useLiveTasks from 'apps/dashboard/features/tasks/hooks/useLiveTasks';
 import { TaskState } from '@jellyfin/sdk/lib/generated-client/models/task-state';
 import ConfirmDialog from 'components/ConfirmDialog';
 
-export const Component = () => {
+const BackupsPage = () => {
     const { api } = useApi();
     const { data: backups, isPending, isError } = useBackups();
     const [ isCreateFormOpen, setIsCreateFormOpen ] = useState(false);
@@ -228,3 +229,6 @@ export const Component = () => {
         </Page>
     );
 };
+
+// Varro: automatic backup needs Varro Pass
+export const Component = withPassGate('backup', 'Backups', BackupsPage);

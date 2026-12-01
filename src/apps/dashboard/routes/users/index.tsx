@@ -71,7 +71,7 @@ const UserProfiles = () => {
                 icon: 'lock'
             });
             menuItems.push({
-                name: globalize.translate('ButtonParentalControl'),
+                name: globalize.translate('ButtonParentalControl') + ' (Varro Pass)',
                 id: 'parentalcontrol',
                 icon: 'person'
             });
