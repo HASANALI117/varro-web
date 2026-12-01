@@ -2,6 +2,7 @@ import WorkspacePremium from '@mui/icons-material/WorkspacePremium';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import React, { useCallback, useEffect, useState } from 'react';
@@ -55,7 +56,7 @@ const VarroAccountPage = () => {
                     {error && <Alert severity='warning'>{error}</Alert>}
                     {pin && (
                         <>
-                            <Typography>Go to <a href={LINK_URL} target='_blank' rel='noopener noreferrer'>{LINK_URL}</a>, sign in and enter this code:</Typography>
+                            <Typography>Go to <Link href={LINK_URL} target='_blank' rel='noopener noreferrer'>{LINK_URL}</Link>, sign in and enter this code:</Typography>
                             <Typography variant='h2' component='p' sx={{ letterSpacing: '0.3em', fontFamily: 'monospace' }}>{pin.code}</Typography>
                             <Typography color='text.secondary'>Waiting for the code… It works for 10 minutes.</Typography>
                         </>
