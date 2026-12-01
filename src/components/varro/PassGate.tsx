@@ -21,7 +21,7 @@ export const PassChip: FC<{ feature: Feature }> = ({ feature }) => (
 );
 
 /**
- * Renders children only if the signed-in user's subscription unlocks the feature,
+ * Renders children only if the server's plan unlocks the feature,
  * otherwise an upsell linking to the plans on the Varro website.
  */
 export const PassGate: FC<{ feature: Feature, title: string, fullPage?: boolean, children: ReactNode }> = ({ feature, title, fullPage, children }) => {

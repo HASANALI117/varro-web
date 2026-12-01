@@ -35,34 +35,65 @@ const FEATURE_TEXT: Record<Feature, string> = {
     backup: 'Automatic backup of your library is part of Varro Pass.'
 };
 
-let cached: ServerPlan | null = null;
+/** Last plan fetched, tagged with the server it belongs to. */
+let cached: { serverId: string, plan: ServerPlan | null } | null = null;
 
-const currentServerId = (): string | undefined => ServerConnections.currentApiClient()?.serverId();
+export const currentServerId = (): string | undefined => ServerConnections.currentApiClient()?.serverId();
 
-/** Asks the Varro website which plan this server's linked account has. */
+const planKey = (serverId: string) => `varro-plan:${serverId}`;
+
+function storedPlan(serverId: string): ServerPlan | null {
+    try {
+        const raw = localStorage.getItem(planKey(serverId));
+        return raw ? JSON.parse(raw) as ServerPlan : null;
+    } catch {
+        return null;
+    }
+}
+
+/**
+ * Asks the Varro website which plan this server's linked account has.
+ * Null when there is no server, or the site can't be reached and no plan was stored for this server.
+ */
 export async function refreshPlan(): Promise<ServerPlan | null> {
     const serverId = currentServerId();
     if (!serverId) {
         cached = null;
         return null;
     }
+    let plan: ServerPlan | null;
     try {
         const res = await fetch(`${VARRO_SITE_URL}/api/servers/${encodeURIComponent(serverId)}/plan`);
-        cached = res.ok ? await res.json() as ServerPlan : null;
+        if (!res.ok) throw new Error(`Varro site: ${res.status}`);
+        plan = await res.json() as ServerPlan;
+        try {
+            localStorage.setItem(planKey(serverId), JSON.stringify(plan));
+        } catch { /* storage unavailable */ }
     } catch {
-        cached = null; // site unreachable: behave as Free
+        // Site unreachable: fall back to the last stored plan for this server, or treat as Free.
+        plan = storedPlan(serverId);
     }
-    return cached;
+    // The user may have switched servers while the request was in flight
+    if (serverId === currentServerId()) cached = { serverId, plan };
+    return plan;
 }
 
-export const getPlan = () => cached;
-
-export const hasFeature = (feature: Feature) => !!cached?.product && UNLOCKS[cached.product].includes(feature);
+export const hasFeature = (feature: Feature) => {
+    const plan = cached?.serverId === currentServerId() ? cached?.plan : null;
+    return !!plan?.product && UNLOCKS[plan.product].includes(feature);
+};
 
 export const openPlans = () => window.open(PLANS_URL, '_blank', 'noopener');
 
+export interface LinkPin {
+    id: string
+    code: string
+    /** ISO date */
+    expiresAt: string
+}
+
 /** Starts linking this server to a Varro account. */
-export async function startLink(serverId: string, serverName: string): Promise<{ id: string, code: string }> {
+export async function startLink(serverId: string, serverName: string): Promise<LinkPin> {
     const res = await fetch(`${VARRO_SITE_URL}/api/pins`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -72,9 +103,11 @@ export async function startLink(serverId: string, serverName: string): Promise<{
     return res.json();
 }
 
+/** Status of a link PIN. Throws if the site can't be reached or fails. */
 export async function linkStatus(id: string): Promise<'pending' | 'linked' | 'expired'> {
     const res = await fetch(`${VARRO_SITE_URL}/api/pins/${encodeURIComponent(id)}`);
-    if (!res.ok) return 'expired';
+    if (res.status === 404) return 'expired'; // unknown PIN
+    if (!res.ok) throw new Error(`Varro site: ${res.status}`);
     return (await res.json() as { status: 'pending' | 'linked' | 'expired' }).status;
 }
 

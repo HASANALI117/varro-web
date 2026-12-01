@@ -12,7 +12,7 @@ const PassButton = () => {
     const product = plan?.product;
 
     useEffect(() => {
-        // Check once signed in, and again when the user comes back from the homepage
+        // Check once signed in, and again when the user comes back from the Varro website
         const update = () => {
             void refreshPlan().then(setPlan);
         };

@@ -11,42 +11,74 @@ import Loading from 'components/loading/LoadingComponent';
 import Page from 'components/Page';
 import { useSystemInfo } from 'hooks/useSystemInfo';
 import {
-    ACCOUNT_URL, LINK_URL, PLANS_URL, PRODUCT_NAMES, type ServerPlan, linkStatus, refreshPlan, startLink
+    ACCOUNT_URL, LINK_URL, type LinkPin, PLANS_URL, PRODUCT_NAMES, type ServerPlan, currentServerId, linkStatus, refreshPlan, startLink
 } from 'utils/premium';
+
+const EXPIRED = 'The code expired. Get a new one.';
 
 /** Varro: link this server to a Varro account with a PIN, so the account's plan covers everyone on it. */
 const VarroAccountPage = () => {
     const { data: info } = useSystemInfo();
     const [ plan, setPlan ] = useState<ServerPlan | null | undefined>(undefined);
-    const [ pin, setPin ] = useState<{ id: string, code: string } | null>(null);
+    const [ pin, setPin ] = useState<LinkPin | null>(null);
     const [ error, setError ] = useState('');
 
     useEffect(() => {
-        void refreshPlan().then(setPlan);
+        void refreshPlan().then(p => {
+            setPlan(p);
+            // null: site unreachable and no plan stored for this server
+            if (!p) setError('Could not reach the Varro website, so this server\'s plan is unknown. Is it running?');
+        });
     }, []);
 
     useEffect(() => {
         if (!pin) return;
+        let live = true;
+        let busy = false; // skip ticks while a request is in flight
+        const stop = (message: string) => {
+            setPin(null); // cleanup below clears the timer
+            setError(message);
+        };
         const timer = window.setInterval(() => {
-            void linkStatus(pin.id).then(async status => {
-                if (status === 'pending') return;
-                setPin(null);
-                if (status === 'expired') setError('The code expired. Get a new one.');
-                else setPlan(await refreshPlan());
-            });
+            if (Date.now() >= Date.parse(pin.expiresAt)) return stop(EXPIRED);
+            if (busy) return;
+            busy = true;
+            linkStatus(pin.id)
+                .then(async status => {
+                    if (!live || status === 'pending') return;
+                    if (status === 'expired') return stop(EXPIRED);
+                    window.clearInterval(timer);
+                    const next = await refreshPlan();
+                    if (!live) return;
+                    // Set together so the "Link this server" view doesn't flash
+                    setPlan(next);
+                    setPin(null);
+                })
+                .catch(() => {
+                    if (live) stop('Lost contact with the Varro website. Is it running?');
+                })
+                .finally(() => {
+                    busy = false;
+                });
         }, 3000);
-        return () => window.clearInterval(timer);
+        return () => {
+            live = false;
+            window.clearInterval(timer);
+        };
     }, [ pin ]);
 
     const onLink = useCallback(() => {
-        if (!info?.Id) return;
+        const serverId = currentServerId();
+        if (!info || !serverId) return;
         setError('');
-        startLink(info.Id, info.ServerName || 'Varro server')
+        startLink(serverId, info.ServerName || 'Varro server')
             .then(setPin)
             .catch(() => setError('Could not reach the Varro website. Is it running?'));
     }, [ info ]);
 
     if (plan === undefined) return <Loading />;
+
+    const minutesLeft = pin ? Math.ceil((Date.parse(pin.expiresAt) - Date.now()) / 60000) : 0;
 
     return (
         <Page id='varroAccountPage' title='Varro account' className='type-interior mainAnimatedPage'>
@@ -58,7 +90,7 @@ const VarroAccountPage = () => {
                         <>
                             <Typography>Go to <Link href={LINK_URL} target='_blank' rel='noopener noreferrer'>{LINK_URL}</Link>, sign in and enter this code:</Typography>
                             <Typography variant='h2' component='p' sx={{ letterSpacing: '0.3em', fontFamily: 'monospace' }}>{pin.code}</Typography>
-                            <Typography color='text.secondary'>Waiting for the code… It works for 10 minutes.</Typography>
+                            <Typography color='text.secondary'>Waiting for the code… It works for {minutesLeft} {minutesLeft === 1 ? 'minute' : 'minutes'}.</Typography>
                         </>
                     )}
                     {!pin && plan?.linked && (
@@ -71,7 +103,7 @@ const VarroAccountPage = () => {
                                 <Button component='a' href={plan.product ? ACCOUNT_URL : PLANS_URL} target='_blank' rel='noopener noreferrer' startIcon={<WorkspacePremium />}>
                                     {plan.product ? 'Manage on the Varro website' : 'See plans'}
                                 </Button>
-                                <Button variant='outlined' onClick={onLink}>Link to a different account</Button>
+                                <Button variant='outlined' onClick={onLink} disabled={!info}>Link to a different account</Button>
                             </Stack>
                         </>
                     )}
@@ -80,7 +112,7 @@ const VarroAccountPage = () => {
                             <Typography color='text.secondary'>
                                 Link this server to your Varro account. Varro Remote or Varro Pass then covers everyone on this server.
                             </Typography>
-                            <Button onClick={onLink} startIcon={<WorkspacePremium />} sx={{ alignSelf: 'flex-start' }}>Link this server</Button>
+                            <Button onClick={onLink} disabled={!info} startIcon={<WorkspacePremium />} sx={{ alignSelf: 'flex-start' }}>Link this server</Button>
                         </>
                     )}
                 </Stack>
