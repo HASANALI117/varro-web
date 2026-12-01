@@ -280,9 +280,8 @@ export default function (view, params) {
 
         apiClient.getQuickConnect('Enabled')
             .then(enabled => {
-                if (enabled === true) {
-                    view.querySelector('.btnQuick').classList.remove('hide');
-                }
+                // Varro: Quick Connect hidden
+                console.debug('QuickConnect enabled on server:', enabled);
             })
             .catch(() => {
                 console.debug('Failed to get QuickConnect status');

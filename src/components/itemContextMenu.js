@@ -41,6 +41,8 @@ function getDeleteLabel(type) {
     }
 }
 
+const HIDDEN_COMMANDS = ['copy-stream', 'edit', 'editimages', 'editsubtitles', 'editlyrics', 'identify', 'moremediainfo', 'refresh'];
+
 export async function getCommands(options) {
     const item = options.item;
     const user = options.user;
@@ -372,7 +374,10 @@ export async function getCommands(options) {
         });
     }
 
-    return commands;
+    // Varro: advanced/library-management entries hidden
+    const visible = commands.filter(c => !HIDDEN_COMMANDS.includes(c.id));
+    if (visible.length && visible[visible.length - 1].divider) visible.pop();
+    return visible;
 }
 
 function getResolveFunction(resolve, commandId, changed, deleted, itemId) {

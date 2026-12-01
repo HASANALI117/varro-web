@@ -179,19 +179,7 @@ function showWithUser(options, player, user) {
     const supportedCommands = playbackManager.getSupportedCommands(player);
 
     const menuItems = [];
-    if (supportedCommands.indexOf('SetAspectRatio') !== -1) {
-        const currentAspectRatioId = playbackManager.getAspectRatio(player);
-        const currentAspectRatio = playbackManager.getSupportedAspectRatios(player).filter(function (i) {
-            return i.id === currentAspectRatioId;
-        })[0];
-
-        menuItems.push({
-            name: globalize.translate('AspectRatio'),
-            id: 'aspectratio',
-            asideText: currentAspectRatio ? currentAspectRatio.name : null
-        });
-    }
-
+    // Varro: aspect ratio option hidden
     if (supportedCommands.indexOf('PlaybackRate') !== -1) {
         const currentPlaybackRateId = playbackManager.getPlaybackRate(player);
         const currentPlaybackRate = playbackManager.getSupportedPlaybackRates(player).filter(i => i.id === currentPlaybackRateId)[0];

@@ -971,7 +971,7 @@ export default function (view) {
                     player: player,
                     positionTo: btn,
                     quality: state.MediaSource?.SupportsTranscoding,
-                    stats: true,
+                    stats: false, // Varro: playback stats hidden
                     suboffset: showSubOffset,
                     onOption: onSettingsOption
                 }).finally(() => {

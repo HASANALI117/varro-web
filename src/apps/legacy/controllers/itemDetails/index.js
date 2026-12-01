@@ -209,7 +209,7 @@ function renderTrackSelections(page, instance, item, forceReload) {
     const mediaSources = item.MediaSources;
     instance._currentPlaybackMediaSources = mediaSources;
 
-    page.querySelector('.trackSelections').classList.remove('hide');
+    // Varro: technical Video/Audio/Subtitle rows hidden (left in the DOM for its submit handler)
     select.setLabel(globalize.translate('LabelVersion'));
 
     const currentValue = select.value;

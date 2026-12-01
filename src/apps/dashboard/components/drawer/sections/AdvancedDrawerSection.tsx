@@ -1,8 +1,5 @@
-import Article from '@mui/icons-material/Article';
 import Backup from '@mui/icons-material/Backup';
 import Lan from '@mui/icons-material/Lan';
-import Schedule from '@mui/icons-material/Schedule';
-import VpnKey from '@mui/icons-material/VpnKey';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemIcon from '@mui/material/ListItemIcon';
@@ -32,35 +29,11 @@ const AdvancedDrawerSection = () => {
                 </ListItemLink>
             </ListItem>
             <ListItem disablePadding>
-                <ListItemLink to='/dashboard/keys'>
-                    <ListItemIcon>
-                        <VpnKey />
-                    </ListItemIcon>
-                    <ListItemText primary={globalize.translate('HeaderApiKeys')} />
-                </ListItemLink>
-            </ListItem>
-            <ListItem disablePadding>
                 <ListItemLink to='/dashboard/backups'>
                     <ListItemIcon>
                         <Backup />
                     </ListItemIcon>
                     <ListItemText primary={globalize.translate('HeaderBackups')} />
-                </ListItemLink>
-            </ListItem>
-            <ListItem disablePadding>
-                <ListItemLink to='/dashboard/logs'>
-                    <ListItemIcon>
-                        <Article />
-                    </ListItemIcon>
-                    <ListItemText primary={globalize.translate('TabLogs')} />
-                </ListItemLink>
-            </ListItem>
-            <ListItem disablePadding>
-                <ListItemLink to='/dashboard/tasks'>
-                    <ListItemIcon>
-                        <Schedule />
-                    </ListItemIcon>
-                    <ListItemText primary={globalize.translate('TabScheduledTasks')} />
                 </ListItemLink>
             </ListItem>
         </List>
