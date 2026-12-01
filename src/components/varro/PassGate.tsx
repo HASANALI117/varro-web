@@ -8,7 +8,7 @@ import React, { type FC, type ReactNode, useEffect, useState } from 'react';
 
 import Loading from 'components/loading/LoadingComponent';
 import Page from 'components/Page';
-import { type Feature, SITE_URL, featureText, hasFeature, refreshSubscription } from 'utils/premium';
+import { type Feature, PLANS_URL, featureText, hasFeature, refreshPlan } from 'utils/premium';
 
 /** Small "Remote" / "Pass" badge for menu items and tabs of paid features. */
 export const PassChip: FC<{ feature: Feature }> = ({ feature }) => (
@@ -22,13 +22,13 @@ export const PassChip: FC<{ feature: Feature }> = ({ feature }) => (
 
 /**
  * Renders children only if the signed-in user's subscription unlocks the feature,
- * otherwise an upsell linking to the plans on the Varro homepage.
+ * otherwise an upsell linking to the plans on the Varro website.
  */
 export const PassGate: FC<{ feature: Feature, title: string, fullPage?: boolean, children: ReactNode }> = ({ feature, title, fullPage, children }) => {
     const [unlocked, setUnlocked] = useState<boolean | null>(null);
 
     useEffect(() => {
-        void refreshSubscription().then(() => setUnlocked(hasFeature(feature)));
+        void refreshPlan().then(() => setUnlocked(hasFeature(feature)));
     }, [feature]);
 
     if (unlocked === null) return <Loading />;
@@ -43,7 +43,7 @@ export const PassGate: FC<{ feature: Feature, title: string, fullPage?: boolean,
             <Typography color='text.secondary'>{featureText(feature)}</Typography>
             <Button
                 component='a'
-                href={SITE_URL + '#plans'}
+                href={PLANS_URL}
                 target='_blank'
                 rel='noopener'
                 startIcon={<WorkspacePremium />}
