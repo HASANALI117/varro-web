@@ -37,8 +37,8 @@ $filledInput-borderColor: $filledInput-bg !default;
 $card-borderRadius: 0.2em !default;
 $alert-infoFilledBg: #0288d1 !default;
 $alert-infoFilledColor: #fff !default;
-$button-inheritContainedBg: #424242 !default;
-$button-inheritContainedHoverBg: #616161 !default;
+$button-inheritContainedBg: #38365d !default;
+$button-inheritContainedHoverBg: #4b2f54 !default;
 $snackbarContent-bg: #303030 !default;
 $snackbarContent-color: rgba(255, 255, 255, 0.87) !default;
 // Secondary/accent color used for focus and interactive states.
@@ -167,6 +167,7 @@ a[data-role="button"],
 .raised {
     background: var(--jf-palette-Button-inheritContainedBg, $button-inheritContainedBg);
     color: var(--jf-palette-text-secondary, $text-secondary);
+    border-radius: 999px; // Varro: pill buttons
 
     &:hover {
         background: var(--jf-palette-Button-inheritContainedHoverBg, $button-inheritContainedHoverBg);
@@ -174,12 +175,26 @@ a[data-role="button"],
 
     &:focus {
         background: var(--jf-palette-secondary-main, $secondary-main);
+        color: var(--jf-palette-secondary-contrastText, $secondary-contrastText); // Varro: light text fails on gold
     }
+}
+
+// Varro: headings
+.sectionTitle,
+h1,
+h2,
+h3 {
+    font-family: "Big Shoulders Display", "Noto Sans", sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: #fff;
 }
 
 .button-submit {
     background: var(--jf-palette-primary-main, $primary-main);
     color: var(--jf-palette-primary-contrastText, $primary-contrastText);
+    border-radius: 999px;
 
     &:hover {
         background: var(--jf-palette-primary-dark, $primary-dark);

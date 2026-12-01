@@ -43,6 +43,7 @@ import './scripts/screensavermanager';
 
 // Import site styles
 import './styles/site.scss';
+import '@fontsource/big-shoulders-display/latin-800'; // Varro brand font (headings, wordmark)
 import './styles/livetv.scss';
 import './styles/dashboard.scss';
 import './styles/detailtable.scss';

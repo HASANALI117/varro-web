@@ -102,6 +102,10 @@
 
 .standalonePage {
     padding-top: 4.5em !important;
+
+    /* Varro: flex column so .margin-auto-y vertically centres the login form */
+    display: flex;
+    flex-direction: column;
 }
 
 .wizardPage {
@@ -1376,7 +1380,7 @@ div:not(.sectionTitleContainer-cards) > .sectionTitle-cards {
 }
 
 .button-accent-flat {
-    color: #00a4dc !important;
+    color: #ffb2c6 !important;
 }
 
 .clearLink {
