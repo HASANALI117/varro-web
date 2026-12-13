@@ -43,7 +43,9 @@ import './scripts/screensavermanager';
 
 // Import site styles
 import './styles/site.scss';
-import '@fontsource/big-shoulders-display/latin-800'; // Varro brand font (headings, wordmark)
+// Varro brand font (headings, wordmark); found through the package's exports map, which eslint does not read
+// eslint-disable-next-line import/no-unresolved
+import '@fontsource/big-shoulders-display/latin-800';
 import './styles/livetv.scss';
 import './styles/dashboard.scss';
 import './styles/detailtable.scss';
