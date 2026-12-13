@@ -143,6 +143,7 @@
     "ButtonSend": "Send",
     "ButtonShutdown": "Shutdown",
     "ButtonSignIn": "Sign In",
+    "ButtonSignInWithVarro": "Sign in with Varro",
     "ButtonSignOut": "Sign Out",
     "ButtonExitApp": "Exit Application",
     "ButtonSpace": "Space",
@@ -1944,6 +1945,7 @@
     "LabelReasons": "Reasons",
     "LabelPlayerSizes": "Player sizes",
     "LabelPlaybackQuality": "Frame dropped / corrupted",
+    "LabelVarroSignInHint": "Use your Varro account, or a user on this server below.",
     "AudioLanguages": "Audio languages",
     "SubtitleLanguages": "Subtitle languages"
 }

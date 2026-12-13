@@ -92,12 +92,15 @@ export interface LinkPin {
     expiresAt: string
 }
 
-/** Starts linking this server to a Varro account. */
+/**
+ * Starts linking this server to a Varro account. appUrl is this app's folder (e.g. http://host:8096/web/),
+ * where Sign in with Varro returns to.
+ */
 export async function startLink(serverId: string, serverName: string): Promise<LinkPin> {
     const res = await fetch(`${VARRO_SITE_URL}/api/pins`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ serverId, serverName })
+        body: JSON.stringify({ serverId, serverName, appUrl: new URL('.', window.location.href).href })
     });
     if (!res.ok) throw new Error(`Varro site: ${res.status}`);
     return res.json();

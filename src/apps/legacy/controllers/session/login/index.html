@@ -1,5 +1,12 @@
 <div id="loginPage" data-role="page" class="page standalonePage backdropPage" data-backbutton="false" data-backdroptype="splashscreen">
     <div class="padded-left padded-right padded-bottom-page margin-auto-y">
+        <div class="varroSignIn readOnlyContent margin-auto-x">
+            <button is="emby-button" type="button" class="raised button-submit block btnVarroSignIn">
+                <span>${ButtonSignInWithVarro}</span>
+            </button>
+            <p class="fieldDescription">${LabelVarroSignInHint}</p>
+        </div>
+
         <form class="manualLoginForm margin-auto-x hide">
             <div class="padded-left padded-right flex align-items-center justify-content-center">
                 <h1 class="sectionTitle">${HeaderPleaseSignIn}</h1>

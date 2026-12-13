@@ -19,6 +19,7 @@ import toast from 'components/toast/toast';
 import dialogHelper from 'components/dialogHelper/dialogHelper';
 import baseAlert from 'components/alert';
 import { getDefaultBackgroundClass } from 'components/cardbuilder/utils/builder';
+import { finishVarroSignIn, startVarroSignIn, takeVarroCode } from 'utils/varroSignIn';
 
 import './login.scss';
 
@@ -115,6 +116,24 @@ function authenticateQuickConnect(apiClient, targetUrl) {
 
         console.error('Quick connect error: ', e);
         return false;
+    });
+}
+
+/** Back from the Varro website with a one-time code: swap it for a session on this server. */
+function finishSignInWithVarro(apiClient, url) {
+    const returned = takeVarroCode();
+    if (!returned) return;
+    if (returned.error) {
+        Dashboard.alert({ message: returned.error, title: globalize.translate('ButtonSignInWithVarro') });
+        return;
+    }
+    loading.show();
+    finishVarroSignIn(apiClient, returned.code).then(function (result) {
+        loading.hide();
+        onLoginSuccessful(result.User.Id, result.AccessToken, apiClient, url);
+    }, function (err) {
+        loading.hide();
+        Dashboard.alert({ message: err.message, title: globalize.translate('ButtonSignInWithVarro') });
     });
 }
 
@@ -267,6 +286,9 @@ export default function (view, params) {
     view.querySelector('.btnSelectServer').addEventListener('click', function () {
         Dashboard.selectServer();
     });
+    view.querySelector('.btnVarroSignIn').addEventListener('click', function () {
+        startVarroSignIn(getApiClient().serverId());
+    });
 
     view.addEventListener('viewshow', function () {
         loading.show();
@@ -277,6 +299,7 @@ export default function (view, params) {
         }
 
         const apiClient = getApiClient();
+        finishSignInWithVarro(apiClient, getTargetUrl());
 
         apiClient.getQuickConnect('Enabled')
             .then(enabled => {
