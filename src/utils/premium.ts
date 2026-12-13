@@ -106,6 +106,22 @@ export async function startLink(serverId: string, serverName: string): Promise<L
     return res.json();
 }
 
+/**
+ * Tells this server's Varro plugin which account the claimed PIN linked it to (administrators only). Sign in with
+ * Varro works only for that account and the people it invites, so linking the server from elsewhere cannot make
+ * someone else its administrator.
+ */
+export async function recordOwner(pinId: string): Promise<void> {
+    const apiClient = ServerConnections.currentApiClient();
+    if (!apiClient) throw new Error('Not connected to a server');
+    await apiClient.ajax({
+        type: 'POST',
+        url: apiClient.getUrl('Varro/Owner'),
+        data: JSON.stringify({ PinId: pinId }),
+        contentType: 'application/json'
+    });
+}
+
 /** Status of a link PIN. Throws if the site can't be reached or fails. */
 export async function linkStatus(id: string): Promise<'pending' | 'linked' | 'expired'> {
     const res = await fetch(`${VARRO_SITE_URL}/api/pins/${encodeURIComponent(id)}`);

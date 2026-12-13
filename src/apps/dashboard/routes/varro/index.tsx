@@ -11,7 +11,7 @@ import Loading from 'components/loading/LoadingComponent';
 import Page from 'components/Page';
 import { useSystemInfo } from 'hooks/useSystemInfo';
 import {
-    ACCOUNT_URL, LINK_URL, type LinkPin, PLANS_URL, PRODUCT_NAMES, type ServerPlan, currentServerId, linkStatus, refreshPlan, startLink
+    ACCOUNT_URL, LINK_URL, type LinkPin, PLANS_URL, PRODUCT_NAMES, type ServerPlan, currentServerId, linkStatus, recordOwner, refreshPlan, startLink
 } from 'utils/premium';
 
 const EXPIRED = 'The code expired. Get a new one.';
@@ -48,11 +48,18 @@ const VarroAccountPage = () => {
                     if (!live || status === 'pending') return;
                     if (status === 'expired') return stop(EXPIRED);
                     window.clearInterval(timer);
+                    let owned = true;
+                    try {
+                        await recordOwner(pin.id);
+                    } catch {
+                        owned = false;
+                    }
                     const next = await refreshPlan();
                     if (!live) return;
                     // Set together so the "Link this server" view doesn't flash
                     setPlan(next);
                     setPin(null);
+                    if (!owned) setError('Linked, but this server could not record its owner, so Sign in with Varro is off. Link again.');
                 })
                 .catch(() => {
                     if (live) stop('Lost contact with the Varro website. Is it running?');
