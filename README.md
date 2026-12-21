@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-<h3 align="center">The web client for Varro, your personal media server.</h3>
+<h3 align="center">A Jellyfin web client, with Varro branding, plans and sign-in.</h3>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: GPL-2.0" src="https://img.shields.io/badge/license-GPL--2.0-ffb2c6?style=flat-square&labelColor=0c0d1b" /></a>
@@ -41,11 +41,11 @@
 
 ## Ecosystem
 
-Varro is split across three repositories that work together on top of a standard Jellyfin `12.4` server:
+Varro Web is a client for a standard Jellyfin `12.4` server. It works with two other Varro repositories:
 
 | Repository | Role |
 | :--- | :--- |
-| **[`varro-web`](https://github.com/HASANALI117/varro-web)** *(this repo)* | The web client served by Jellyfin (`--webdir dist`). |
+| **[`varro-web`](https://github.com/HASANALI117/varro-web)** *(this repo)* | Jellyfin web client, served by your Jellyfin server (`--webdir dist`). |
 | **[`varro-site`](https://github.com/HASANALI117/varro-site)** | Website, accounts, plans, server PIN linking, and Sign in with Varro authorization. |
 | **[`varro-plugin`](https://github.com/HASANALI117/varro-plugin)** | Jellyfin `12.4` server plugin that redeems Sign in with Varro codes into server sessions. |
 
