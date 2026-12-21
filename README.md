@@ -46,7 +46,7 @@ Varro Web is a client for a standard Jellyfin `12.4` server. It works with two o
 | Repository | Role |
 | :--- | :--- |
 | **[`varro-web`](https://github.com/HASANALI117/varro-web)** *(this repo)* | Jellyfin web client, served by your Jellyfin server (`--webdir dist`). |
-| **[`varro-site`](https://github.com/HASANALI117/varro-site)** | Website, accounts, plans, server PIN linking, and Sign in with Varro authorization. |
+| **[`varro-site`](https://github.com/HASANALI117/varro-site)** | The Varro homepage: plans, accounts and Sign in with Varro. |
 | **[`varro-plugin`](https://github.com/HASANALI117/varro-plugin)** | Jellyfin `12.4` server plugin that redeems Sign in with Varro codes into server sessions. |
 
 ---
