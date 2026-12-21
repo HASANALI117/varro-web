@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-<h3 align="center">A Jellyfin web client, with Varro branding, plans and sign-in.</h3>
+<h3 align="center">A Jellyfin web client.</h3>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: GPL-2.0" src="https://img.shields.io/badge/license-GPL--2.0-ffb2c6?style=flat-square&labelColor=0c0d1b" /></a>
@@ -15,39 +15,6 @@
   <a href="https://github.com/HASANALI117/varro-site"><img alt="varro-site" src="https://img.shields.io/badge/website-varro--site-21254c?style=flat-square&labelColor=0c0d1b" /></a>
   <a href="https://github.com/HASANALI117/varro-plugin"><img alt="varro-plugin" src="https://img.shields.io/badge/plugin-varro--plugin-21254c?style=flat-square&labelColor=0c0d1b" /></a>
 </p>
-
-<p align="center">
-  <a href="#features">Features</a> &nbsp;&middot;&nbsp;
-  <a href="#ecosystem">Ecosystem</a> &nbsp;&middot;&nbsp;
-  <a href="#quick-start">Quick Start</a> &nbsp;&middot;&nbsp;
-  <a href="#configuration">Configuration</a> &nbsp;&middot;&nbsp;
-  <a href="#scripts">Scripts</a> &nbsp;&middot;&nbsp;
-  <a href="#license">License</a>
-</p>
-
----
-
-## Features
-
-| Area | What's included |
-| :--- | :--- |
-| **Brand & Theme** | Custom Varro logo, icons, condensed display headings, and dark navy & pastel pink palette with pill controls. |
-| **Streamlined UI** | Hides advanced UI surfaces (SyncPlay, Quick Connect, technical stream info, metadata editing, and advanced admin pages) to keep playback and browsing focused. |
-| **Varro Plans** | Gates **Downloads**, **Networking**, **Backups**, and **Parental controls** according to the server's active plan from `varro-site`. |
-| **Server Linking** | **Dashboard &rsaquo; Varro account** links a server to a Varro account using a 4-character PIN. |
-| **Sign in with Varro** | One-click login flow for server owners and invited members via the Varro Accounts plugin (`varro-plugin`). |
-
----
-
-## Ecosystem
-
-Varro Web is a client for a standard Jellyfin `12.4` server. It works with two other Varro repositories:
-
-| Repository | Role |
-| :--- | :--- |
-| **[`varro-web`](https://github.com/HASANALI117/varro-web)** *(this repo)* | Jellyfin web client, served by your Jellyfin server (`--webdir dist`). |
-| **[`varro-site`](https://github.com/HASANALI117/varro-site)** | The Varro homepage: plans, accounts and Sign in with Varro. |
-| **[`varro-plugin`](https://github.com/HASANALI117/varro-plugin)** | Jellyfin `12.4` server plugin that redeems Sign in with Varro codes into server sessions. |
 
 ---
 
@@ -104,6 +71,13 @@ Update this value before running `npm run build:production` when pointing at a h
 | `npm run lint` | Run ESLint |
 | `npm run stylelint` | Run Stylelint on CSS and SCSS |
 | `npm test` | Run Vitest unit tests |
+
+---
+
+## Related
+
+- [varro-site](https://github.com/HASANALI117/varro-site): the homepage
+- [varro-plugin](https://github.com/HASANALI117/varro-plugin): the Jellyfin server plugin for Sign in with Varro
 
 ---
 
