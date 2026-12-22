@@ -86,16 +86,15 @@ export const ForgotPasswordPage = () => {
     return (
         <Page
             id='forgotPasswordPage'
-            className='standalonePage forgotPasswordPage mainAnimatedPage'
+            className='standalonePage varroAuthPage forgotPasswordPage mainAnimatedPage'
             shouldAutoFocus
         >
-            <div className='padded-left padded-right padded-bottom-page'>
+            <div className='varroAuthPanel'>
                 <form
                     className='forgotPasswordForm'
-                    style={{ textAlign: 'center', margin: '0 auto' }}
                     onSubmit={handleSubmit}
                 >
-                    <div style={{ textAlign: 'left' }}>
+                    <div>
                         <h1>{globalize.translate('ButtonForgotPassword')}</h1>
 
                         <div className='inputContainer'>
@@ -116,7 +115,7 @@ export const ForgotPasswordPage = () => {
                             <Button
                                 type='submit'
                                 id='btnSubmit'
-                                className='raised submit block'
+                                className='raised button-submit block'
                                 title={globalize.translate('ButtonSubmit')}
                             />
 

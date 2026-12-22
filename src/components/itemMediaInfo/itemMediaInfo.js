@@ -37,7 +37,7 @@ const attributeDelimiterHtml = layoutManager.tv ? '' : '<span class="hide">: </s
 function setMediaInfo(user, page, item) {
     let html = item.MediaSources.map(version => {
         return getMediaSourceHtml(user, item, version);
-    }).join('<div style="border-top:1px solid #444;margin: 1em 0;"></div>');
+    }).join('<div style="border-top:1px solid rgba(204, 194, 245, 0.24);margin: 1em 0;"></div>');
     if (item.MediaSources.length > 1) {
         html = `<br/>${html}`;
     }

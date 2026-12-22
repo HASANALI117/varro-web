@@ -1,6 +1,49 @@
-.varroSignIn {
-    margin-bottom: 1.5em;
-    text-align: center;
+.manualLoginOptions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 1.8em;
+
+    .checkboxContainer {
+        margin: 0;
+    }
+
+    .btnForgotPassword {
+        flex-shrink: 0;
+        padding: 0.5em 0;
+    }
+}
+
+/* The server's own users: small round pictures, as many as fit in a row */
+#divUsers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+    gap: 8px;
+    margin: 12px 0 20px;
+
+    .card {
+        width: 100%;
+    }
+
+    .cardBox {
+        margin: 0.4em !important;
+    }
+
+    .cardPadder,
+    .cardContent,
+    .cardImage,
+    .cardImageContainer {
+        border-radius: 50%;
+    }
+
+    .cardImageIcon {
+        font-size: 3em;
+    }
+
+    .cardText {
+        text-align: center !important;
+    }
 }
 
 .loginDisclaimerContainer {

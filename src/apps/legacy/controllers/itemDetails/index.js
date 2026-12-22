@@ -358,6 +358,7 @@ function reloadPlayButtons(page, item) {
             } else {
                 btnPlay.title = globalize.translate('Play');
             }
+            btnPlay.querySelector('.detailButton-text').textContent = btnPlay.title;
         }
     } else {
         hideAll(page, 'btnPlay');
@@ -561,6 +562,9 @@ function reloadFromItem(instance, page, params, item, user) {
     renderImage(page, item, apiClient);
 
     renderLogo(page, item, apiClient);
+
+    // Varro: people and most albums have no backdrop, so the empty band above the title is kept short
+    page.classList.toggle('noItemBackdrop', !item.BackdropImageTags?.length && !item.ParentBackdropImageTags?.length);
 
     // Render the mobile header backdrop
     if (layoutManager.mobile) {

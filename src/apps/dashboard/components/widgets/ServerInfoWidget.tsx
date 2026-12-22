@@ -87,6 +87,7 @@ const ServerInfoWidget = ({
                     <Button
                         onClick={onRestartClick}
                         startIcon={<RestartAltIcon />}
+                        variant='outlined'
                         color='error'
                         sx={{
                             fontWeight: 'bold'
@@ -98,6 +99,7 @@ const ServerInfoWidget = ({
                     <Button
                         onClick={onShutdownClick}
                         startIcon={<PowerSettingsNewIcon />}
+                        variant='outlined'
                         color='error'
                         sx={{
                             fontWeight: 'bold'

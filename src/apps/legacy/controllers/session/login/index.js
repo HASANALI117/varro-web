@@ -142,9 +142,10 @@ function onLoginSuccessful(id, accessToken, apiClient, url) {
     Dashboard.navigate(url || 'home');
 }
 
-function showManualForm(context, showCancel, focusPassword) {
+function showManualForm(context, focusPassword) {
     context.querySelector('.chkRememberLogin').checked = appSettings.enableAutoLogin();
     context.querySelector('.manualLoginForm').classList.remove('hide');
+    context.querySelector('.varroSignIn').classList.add('hide');
     context.querySelector('.visualLoginForm').classList.add('hide');
     context.querySelector('.btnManual').classList.add('hide');
 
@@ -152,12 +153,6 @@ function showManualForm(context, showCancel, focusPassword) {
         context.querySelector('#txtManualPassword').focus();
     } else {
         context.querySelector('#txtManualName').focus();
-    }
-
-    if (showCancel) {
-        context.querySelector('.btnCancel').classList.remove('hide');
-    } else {
-        context.querySelector('.btnCancel').classList.add('hide');
     }
 }
 
@@ -233,8 +228,10 @@ export default function (view, params) {
         return '/home';
     }
 
+    /** Varro: "Sign in with Varro" first, then the server's own users (if it lists any) and the username form behind a button. */
     function showVisualForm() {
-        view.querySelector('.visualLoginForm').classList.remove('hide');
+        view.querySelector('.varroSignIn').classList.remove('hide');
+        view.querySelector('.visualLoginForm').classList.toggle('hide', !view.querySelector('#divUsers .card'));
         view.querySelector('.manualLoginForm').classList.add('hide');
         view.querySelector('.btnManual').classList.remove('hide');
 
@@ -255,13 +252,13 @@ export default function (view, params) {
 
             if (id === 'manual') {
                 context.querySelector('#txtManualName').value = '';
-                showManualForm(context, true);
+                showManualForm(context);
             } else if (haspw == 'false') {
                 authenticateUserByName(context, getApiClient(), getTargetUrl(), name, '');
             } else {
                 context.querySelector('#txtManualName').value = name;
                 context.querySelector('#txtManualPassword').value = '';
-                showManualForm(context, true, true);
+                showManualForm(context, true);
             }
         }
     });
@@ -281,7 +278,7 @@ export default function (view, params) {
     });
     view.querySelector('.btnManual').addEventListener('click', function () {
         view.querySelector('#txtManualName').value = '';
-        showManualForm(view, true);
+        showManualForm(view);
     });
     view.querySelector('.btnSelectServer').addEventListener('click', function () {
         Dashboard.selectServer();
@@ -311,13 +308,8 @@ export default function (view, params) {
             });
 
         apiClient.getPublicUsers().then(function (users) {
-            if (users.length) {
-                showVisualForm();
-                loadUserList(view, apiClient, users);
-            } else {
-                view.querySelector('#txtManualName').value = '';
-                showManualForm(view, false, false);
-            }
+            loadUserList(view, apiClient, users);
+            showVisualForm();
         }).catch().then(function () {
             loading.hide();
         });

@@ -28,8 +28,8 @@ const UserAvatar: FC<UserAvatarProps> = ({
             sx={(theme) => ({
                 bgcolor: api && user.Id && user.PrimaryImageTag ?
                     theme.vars.palette.background.paper :
-                    theme.vars.palette.primary.dark,
-                color: 'inherit',
+                    theme.vars.palette.primary.main,
+                color: theme.vars.palette.primary.contrastText,
                 width: size,
                 height: size
             })}

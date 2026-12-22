@@ -50,6 +50,9 @@ const AppToolbar: FC<PropsWithChildren<AppToolbarProps>> = ({
                 flexWrap: {
                     xs: 'wrap',
                     lg: 'nowrap'
+                },
+                minHeight: {
+                    md: 60
                 }
             }}
         >
@@ -81,7 +84,7 @@ const AppToolbar: FC<PropsWithChildren<AppToolbarProps>> = ({
 
             {children}
 
-            <Box sx={{ display: 'flex', flexGrow: 1, justifyContent: 'flex-end' }}>
+            <Box sx={{ display: 'flex', flexGrow: 1, alignItems: 'center', justifyContent: 'flex-end' }}>
                 {buttons}
             </Box>
 

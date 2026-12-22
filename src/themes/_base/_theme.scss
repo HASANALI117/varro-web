@@ -27,28 +27,26 @@ $action-hover: palette.$action-hover !default;
 $divider: palette.$divider !default;
 
 // Components
-$appBar-defaultBg: #202020 !default;
+$appBar-defaultBg: rgba(12, 13, 27, 0.86) !default;
 // NOTE: This color is not part of the MUI theme
 $appBar-transparentBg: rgba(0, 0, 0, 0.4) !default;
-$filledInput-bg: rgba(255, 255, 255, 0.09) !default;
-// NOTE: Defaults to $filledInput-bg so dark themes keep their seamless look
-$filledInput-borderColor: $filledInput-bg !default;
+$filledInput-bg: palette.$surface !default;
+$filledInput-borderColor: rgba(204, 194, 245, 0.24) !default;
 // NOTE: Card border radius — matches the default in card.scss; exposed as --jf-card-borderRadius for custom user themes
 $card-borderRadius: 0.2em !default;
-$alert-infoFilledBg: #0288d1 !default;
+$alert-infoFilledBg: palette.$panel !default;
 $alert-infoFilledColor: #fff !default;
-$button-inheritContainedBg: #38365d !default;
-$button-inheritContainedHoverBg: #4b2f54 !default;
-$snackbarContent-bg: #303030 !default;
+$button-inheritContainedBg: palette.$panel !default;
+$button-inheritContainedHoverBg: palette.$plum !default;
+$snackbarContent-bg: palette.$panel !default;
 $snackbarContent-color: rgba(255, 255, 255, 0.87) !default;
 // Secondary/accent color used for focus and interactive states.
-// Defaults to $primary-main so all existing themes are unaffected.
-$secondary-main: $primary-main !default;
+$secondary-main: palette.$gold !default;
 $secondary-contrastText: $primary-contrastText !default;
 // Background for legacy Jellyfin surface elements (paperList, visualCardBox, etc.).
 // Kept separate from $background-paper so themes can use a translucent overlay here
 // while $background-paper stays solid for MUI components (menus, dropdowns).
-$surface-overlay: $background-paper !default;
+$surface-overlay: palette.$surface !default;
 // Optional CSS gradient applied over $appBar-defaultBg on the header and detail ribbon.
 // Set to a CSS gradient value to enable; leave as none to use only the solid colour.
 $appBar-gradient: none !default;
@@ -59,11 +57,21 @@ $appBar-gradient: none !default;
     --jf-palette-AppBar-transparentBg: #{$appBar-transparentBg};
     --jf-palette-AppBar-gradient: #{$appBar-gradient};
     --jf-card-borderRadius: #{$card-borderRadius};
+
+    // Varro: shared by the legacy styles and the MUI theme (theme.ts)
+    --varro-surface: #{palette.$surface};
+    --varro-border: rgba(204, 194, 245, 0.14);
+    --varro-border-strong: rgba(204, 194, 245, 0.24);
+    --varro-tint: rgba(204, 194, 245, 0.1);
+    --varro-radius-field: 10px;
+    --varro-radius-panel: 16px;
+    --varro-focus-ring: 0 0 0 2px #{$background-default}, 0 0 0 4px #{$secondary-main};
+    --varro-shadow: 0 18px 44px rgba(4, 5, 14, 0.5);
 }
 
 * {
     scrollbar-width: thin;
-    scrollbar-color: #3b3b3b #202020;
+    scrollbar-color: rgba(204, 194, 245, 0.28) transparent;
 }
 
 .skinHeader,
@@ -173,7 +181,7 @@ a[data-role="button"],
         background: var(--jf-palette-Button-inheritContainedHoverBg, $button-inheritContainedHoverBg);
     }
 
-    &:focus {
+    .layout-tv &:focus {
         background: var(--jf-palette-secondary-main, $secondary-main);
         color: var(--jf-palette-secondary-contrastText, $secondary-contrastText); // Varro: light text fails on gold
     }
@@ -197,10 +205,10 @@ h3 {
     border-radius: 999px;
 
     &:hover {
-        background: var(--jf-palette-primary-dark, $primary-dark);
+        background: var(--jf-palette-primary-light, $primary-light);
     }
 
-    &:focus {
+    .layout-tv &:focus {
         background: var(--jf-palette-secondary-main, $secondary-main);
         color: var(--jf-palette-secondary-contrastText, $secondary-contrastText);
     }
@@ -209,6 +217,10 @@ h3 {
 .button-delete {
     background: var(--jf-palette-error-main, $error-main);
     color: var(--jf-palette-error-contrastText, $error-contrastText);
+
+    &:hover {
+        background: var(--jf-palette-error-dark, $error-dark);
+    }
 }
 
 .checkboxLabel {
@@ -411,24 +423,23 @@ h3 {
     background: var(--jf-palette-FilledInput-bg, $filledInput-bg);
     border-color: var(--jf-palette-FilledInput-borderColor, $filledInput-borderColor);
     color: inherit;
-    border-width: 0.16em;
+    border-width: 1px;
     border-style: solid;
-    border-radius: 0.2em;
+    border-radius: var(--varro-radius-field);
 
     &:focus {
         border-color: var(--jf-palette-secondary-main, $secondary-main);
+        box-shadow: 0 0 0 3px rgba(255, 173, 54, 0.22);
     }
 }
 
 .emby-select-withcolor {
-    // NOTE: This should use `FilledInput-bg` to match other form elements,
-    // but that will break the native dropdown styling
-    background: var(--jf-palette-background-paper, $background-paper);
+    background: var(--jf-palette-FilledInput-bg, $filledInput-bg);
     border-color: var(--jf-palette-FilledInput-borderColor, $filledInput-borderColor);
     color: inherit;
-    border-width: 0.16em;
+    border-width: 1px;
     border-style: solid;
-    border-radius: 0.2em;
+    border-radius: var(--varro-radius-field);
 }
 
 .emby-select-withcolor > option {
@@ -438,6 +449,7 @@ h3 {
 
 .emby-select-withcolor:focus {
     border-color: var(--jf-palette-secondary-main, $secondary-main) !important;
+    box-shadow: 0 0 0 3px rgba(255, 173, 54, 0.22);
 }
 
 .emby-select-tv-withcolor:focus {
@@ -494,8 +506,8 @@ h3 {
 }
 
 .emby-button.show-focus:focus {
-    background: var(--jf-palette-primary-main, $primary-main);
-    color: var(--jf-palette-primary-contrastText, $primary-contrastText);
+    background: var(--jf-palette-secondary-main, $secondary-main);
+    color: var(--jf-palette-secondary-contrastText, $secondary-contrastText);
 }
 
 .emby-tab-button {
@@ -571,7 +583,7 @@ h3 {
 
 .ratingbutton-icon-withrating,
 .playstatebutton-icon-played {
-    color: var(--jf-palette-error-light, $error-light);
+    color: var(--jf-palette-secondary-main, $secondary-main);
 }
 
 .buttonActive {
@@ -591,12 +603,8 @@ h3 {
     border-radius: calc(var(--jf-card-borderRadius, $card-borderRadius) + 0.5em);
 }
 
-::-webkit-scrollbar-track {
-    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
-}
-
 ::-webkit-scrollbar-track-piece {
-    background-color: #3b3b3b;
+    background-color: transparent;
 }
 
 .layout-desktop ::-webkit-scrollbar,
@@ -608,7 +616,7 @@ h3 {
 ::-webkit-scrollbar-thumb:horizontal,
 ::-webkit-scrollbar-thumb:vertical {
     border-radius: 2px;
-    background: center no-repeat #888;
+    background: center no-repeat rgba(204, 194, 245, 0.28);
 }
 
 .timeslotHeaders-desktop::-webkit-scrollbar {

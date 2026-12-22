@@ -950,7 +950,7 @@ function populateListView(list, items, sortCallback) {
     for (let i = 0; i < items.length; i++) {
         html += '<div class="listItem">';
 
-        html += '<span class="material-icons listItemIcon live_tv" aria-hidden="true" style="background-color:#333;"></span>';
+        html += '<span class="material-icons listItemIcon live_tv" aria-hidden="true"></span>';
 
         html += '<div class="listItemBody">';
 
@@ -979,7 +979,7 @@ function populatePeople(context, people) {
 
         html += '<div class="listItem">';
 
-        html += '<span class="material-icons listItemIcon person" style="background-color:#333;"></span>';
+        html += '<span class="material-icons listItemIcon person" aria-hidden="true"></span>';
 
         html += '<div class="listItemBody">';
         html += '<button style="text-align:left;" type="button" class="btnEditPerson clearButton" data-index="' + i + '">';

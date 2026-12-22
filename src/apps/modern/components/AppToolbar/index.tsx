@@ -53,6 +53,16 @@ const AppToolbar: FC<AppToolbarProps> = ({
                 <Stack
                     direction='row'
                     spacing={0.5}
+                    sx={{
+                        // Varro: the library you are in gets a pill, the others stay quiet like the website's links
+                        '& .MuiButton-colorInherit:not(:first-of-type)': {
+                            color: 'text.secondary',
+                            '&:hover': { color: 'common.white' }
+                        },
+                        '& .MuiButton-textPrimary': {
+                            backgroundColor: 'var(--varro-tint)'
+                        }
+                    }}
                 >
                     <ServerButton />
 

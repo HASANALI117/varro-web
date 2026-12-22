@@ -33,7 +33,7 @@ const ActivityLogWidget = () => {
                     <Skeleton variant='rounded' height={60} />
                 </Stack>
             ) : (
-                <List sx={{ bgcolor: 'background.paper' }}>
+                <List sx={{ bgcolor: 'background.paper', borderRadius: 'var(--varro-radius-panel)' }}>
                     {logs?.Items?.map(entry => (
                         <ActivityListItem
                             key={entry.Id}

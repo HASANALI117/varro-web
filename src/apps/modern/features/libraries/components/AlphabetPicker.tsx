@@ -53,6 +53,7 @@ const AlphabetPicker: React.FC<AlphabetPickerProps> = ({
                 elevation={0}
                 sx={{
                     borderRadius: 1,
+                    backgroundColor: 'transparent',
                     overflow: 'hidden'
                 }}
             >

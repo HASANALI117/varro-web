@@ -1,17 +1,25 @@
 /* Import the base theme */
-@use '../_base/theme';
+@use '../_base/theme' with (
+    $card-borderRadius: 12px
+);
+
+$ink: #0c0d1b;
+$panel: #21254c;
+$panel-2: #38365d;
+$plum: #4b2f54;
+$lavender: #ccc2f5;
 
 /* Card background color variants */
 .defaultCardBackground1 {
-    background-color: #21254c;
+    background-color: $panel;
 }
 
 .defaultCardBackground2 {
-    background-color: #4b2f54;
+    background-color: $plum;
 }
 
 .defaultCardBackground3 {
-    background-color: #38365d;
+    background-color: $panel-2;
 }
 
 .defaultCardBackground4 {
@@ -22,11 +30,462 @@
     background-color: #583660;
 }
 
-/* Detail ribbon on item details pages */
-.detailRibbon {
-    background: rgba(var(--jf-palette-background-paperChannel, 32 32 32) / 0.8);
+::selection {
+    background: rgba(255, 178, 198, 0.32);
+}
 
+/* Buttons */
+.raised:not(.fab) {
+    gap: 0.35em;
+    min-height: 44px;
+    padding: 0.7em 1.6em;
+    font-weight: 700;
+
+    &:not(.button-submit, .button-delete) {
+        color: #fff;
+        box-shadow: inset 0 0 0 1px var(--varro-border);
+    }
+}
+
+.button-submit:hover {
+    box-shadow: 0 10px 28px rgba(255, 178, 198, 0.24);
+}
+
+.emby-button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.button-link {
+    border-radius: 4px;
+    text-underline-offset: 0.2em;
+}
+
+/* Form fields */
+.emby-input,
+.emby-textarea {
+    padding: 0.7em 0.9em;
+    color: #fff;
+    transition: border-color 180ms, box-shadow 180ms;
+
+    &::placeholder {
+        color: rgba(204, 194, 245, 0.72);
+    }
+
+    &:hover:not(:focus) {
+        border-color: rgba(204, 194, 245, 0.4);
+    }
+}
+
+.emby-input[type="color"] {
+    padding: 4px;
+}
+
+.emby-select-withcolor {
+    color: #fff;
+    transition: border-color 180ms, box-shadow 180ms;
+
+    // The build turns logical properties into left-to-right ones, so each direction is spelled out
+    [dir="ltr"] & {
+        padding: 0.7em 2.4em 0.7em 0.9em;
+    }
+
+    [dir="rtl"] & {
+        padding: 0.7em 0.9em 0.7em 2.4em;
+    }
+
+    &:hover:not(:focus) {
+        border-color: rgba(204, 194, 245, 0.4);
+    }
+}
+
+.checkboxOutline {
+    border-width: 1.5px;
+    border-radius: 6px;
+}
+
+.checkboxIcon {
+    color: $ink;
+}
+
+.checkboxLabel,
+.mdl-switch__label,
+.mdl-radio__label {
+    color: #fff;
+}
+
+.fieldDescription {
+    font-size: 0.94em;
+    line-height: 1.5;
+}
+
+/* Section headings sit closer to what they introduce than to what came before */
+.sectionTitle {
+    font-size: 1.7em;
+    line-height: 1.1;
+}
+
+/* Cards: titles line up with the poster's edge */
+.cardText {
+    padding-inline: 2px;
+}
+
+.cardTextCentered,
+.cardTextCentered > .textActionButton {
+    text-align: start !important;
+}
+
+.cardText-first {
+    padding-top: 0.6em;
+    color: #fff;
+    font-weight: 600;
+}
+
+.cardOverlayContainer {
+    background: linear-gradient(180deg, rgba(12, 13, 27, 0.35), rgba(12, 13, 27, 0.8));
+}
+
+.cardOverlayButtonIcon {
+    background-color: rgba(12, 13, 27, 0.72) !important;
+}
+
+.cardOverlayContainer > .cardOverlayFab-primary {
+    background-color: var(--jf-palette-primary-main, #ffb2c6);
+    color: $ink;
+
+    &:hover {
+        background-color: var(--jf-palette-primary-light, #fed3e0);
+        color: $ink;
+        transform: scale(1.08);
+    }
+
+    .cardOverlayButtonIcon {
+        background: none !important;
+    }
+}
+
+.layout-desktop .cardScalable {
+    border-radius: var(--jf-card-borderRadius, 12px);
+    transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.layout-desktop .card-hoverable:hover .cardScalable {
+    box-shadow: 0 14px 30px rgba(4, 5, 14, 0.55);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .layout-desktop .card-hoverable:hover .cardScalable {
+        transform: translateY(-3px);
+    }
+}
+
+.card:has(> .visualCardBox) {
+    display: flex;
+    flex-direction: column;
+}
+
+.visualCardBox {
+    flex-grow: 1;
+    height: auto;
+    overflow: hidden;
+    border-radius: var(--varro-radius-panel);
+    box-shadow: inset 0 0 0 1px var(--varro-border);
+}
+
+/* The first row clears the app bar */
+.homePage .sections,
+.homePage #favoritesTab {
+    padding-top: 12px;
+}
+
+/* Lists */
+.paperList {
+    border-radius: var(--varro-radius-panel);
+    box-shadow: inset 0 0 0 1px var(--varro-border);
+    overflow: hidden;
+}
+
+.listItemBodyText:not(.secondary) {
+    color: #fff;
+}
+
+.listItemImage {
+    border-radius: 8px;
+}
+
+/* Menus and dialogs */
+.dialogBackdrop {
+    background-color: #04050e;
+}
+
+.dialogBackdropOpened {
+    opacity: 0.7;
+}
+
+.dialog:not(.dialog-fullscreen, .actionsheet-fullscreen) {
+    border-radius: var(--varro-radius-panel);
+    box-shadow: 0 0 0 1px var(--varro-border-strong), var(--varro-shadow);
+}
+
+// Below this size these fill the screen (see dialoghelper.scss)
+@media all and (max-width: 80em), all and (max-height: 45em) {
+    .dialog.dialog-fixedSize:not(.dialog-fullscreen, .actionsheet-fullscreen),
+    .dialog.dialog-fullscreen-lowres:not(.dialog-fullscreen, .actionsheet-fullscreen) {
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+.dialog.actionSheet:not(.actionsheet-fullscreen) {
+    border-radius: var(--varro-radius-panel) !important;
+    background-color: $panel;
+}
+
+.actionSheetScroller {
+    box-sizing: border-box;
+    padding-inline: 6px;
+}
+
+.actionSheetMenuItem {
+    border-radius: 10px;
+}
+
+.formDialogHeader:not(.formDialogHeader-clear) {
+    border-bottom: 1px solid var(--varro-border);
+}
+
+.formDialogFooter:not(.formDialogFooter-clear) {
+    border-top: 1px solid var(--varro-border);
+}
+
+.toast {
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--varro-border-strong), var(--varro-shadow);
+    color: #fff;
+}
+
+// On the sign-in pages messages go under the form, not over the photo's title
+@media all and (min-width: 861px) {
+    body:has(.varroAuthPage:not(.hide)) .toastContainer {
+        inset-inline-start: 50%;
+    }
+}
+
+/* Now playing bar */
+.appfooter {
+    border-top: 1px solid var(--varro-border);
+    background: #14162c;
+}
+
+.nowPlayingInfoButtons .btnPlayPause {
+    color: var(--jf-palette-primary-main, #ffb2c6);
+}
+
+.nowPlayingBarText > div:first-child {
+    color: #fff;
+}
+
+/* Item details: the backdrop fades into the page instead of sitting above a coloured band */
+.layout-desktop .itemBackdrop {
+    height: 54vh;
+}
+
+.layout-desktop .noItemBackdrop .itemBackdrop {
+    height: 14.5em;
+}
+
+.layout-desktop .detailLogo {
+    top: 18vh;
+}
+
+.itemBackdrop::after {
+    content: "";
+    position: absolute;
+    inset: -80px 0 0; // reaches up behind the app bar
+    background: linear-gradient(180deg, rgba(12, 13, 27, 0.76) 0%, rgba(12, 13, 27, 0.12) 36%, rgba(12, 13, 27, 0.7) 74%, $ink 100%);
+}
+
+// The page draws its own fade (above), so the flat navy layer over the picture can be lighter there
+body:has(.itemDetailPage.noBackdropTransparency:not(.hide)) .backgroundContainer.withBackdrop {
+    opacity: 0.3;
+}
+
+// Phones already darken the picture's top edge behind the app bar (AppOverrides.scss)
+.layout-mobile .itemBackdrop::after {
+    inset: 0;
+    background: linear-gradient(180deg, rgba(12, 13, 27, 0) 45%, $ink 100%);
+}
+
+.detailRibbon {
+    background: none;
+}
+
+.itemName {
+    line-height: 1.1;
+}
+
+.layout-desktop .detailRibbon {
+    h1.itemName {
+        margin: 0 0 0.2em;
+        font-size: 2.7em;
+    }
+
+    // Shows and albums put the parent's name on top, which leaves less room
+    h1.parentName {
+        font-size: 2em;
+    }
+}
+
+.itemDetailImage {
+    box-shadow: 0 24px 48px rgba(4, 5, 14, 0.6);
+}
+
+.mainDetailButtons {
+    gap: 10px;
+
+    // The focused button grows on TV
     .layout-tv & {
-        background: none;
+        gap: 20px;
+    }
+}
+
+.detailButton {
+    background: var(--varro-tint);
+    border-radius: 999px;
+    color: #fff;
+
+    &:hover {
+        background: $plum;
+        color: #fff;
+    }
+
+    .detailButton-content {
+        flex-direction: row;
+        gap: 0.35em;
+    }
+
+    .detailButton-text {
+        margin: 0;
+        font-size: 1em;
+        font-weight: 700;
+    }
+}
+
+.detailButton.btnPlay {
+    padding-inline: 1.3em !important;
+    background: var(--jf-palette-primary-main, #ffb2c6);
+    color: $ink;
+
+    &:hover {
+        background: var(--jf-palette-primary-light, #fed3e0);
+        color: $ink;
+        box-shadow: 0 10px 28px rgba(255, 178, 198, 0.24);
+    }
+}
+
+.overview {
+    max-width: 72ch;
+    color: #fff;
+    line-height: 1.6;
+}
+
+.itemTags,
+.itemExternalLinks {
+    max-width: 90ch;
+    line-height: 1.6;
+
+    .button-link {
+        font-weight: 400;
+    }
+}
+
+.detailsGroupItem .label {
+    color: $lavender;
+}
+
+.detailsGroupItem .content {
+    color: #fff;
+}
+
+// Phones: the title and facts line up beside the poster
+.layout-mobile {
+    .itemMiscInfo,
+    .itemName,
+    .parentName {
+        justify-content: flex-start;
+        text-align: start;
+    }
+
+    .infoWrapper .itemMiscInfo,
+    .nameContainer {
+        [dir="ltr"] & {
+            padding-left: 0.6em;
+        }
+
+        [dir="rtl"] & {
+            padding-right: 0.6em;
+        }
+    }
+}
+
+.layout-mobile .mainDetailButtons {
+    flex-wrap: wrap;
+
+    @media all and (max-width: 32em) {
+        .btnPlay {
+            flex: 1 0 100%;
+        }
+    }
+}
+
+/* Profile */
+#userProfilePage #image {
+    background-color: $panel;
+}
+
+/* Search */
+.searchFieldsInner {
+    position: relative;
+
+    .inputLabel {
+        display: none; // empty here; it pushes the field off centre
+    }
+}
+
+.searchFields {
+    padding-top: 16px;
+}
+
+.searchfields-icon {
+    position: absolute;
+    inset-inline-start: 0.55em;
+    top: 50%;
+    z-index: 1;
+    margin: 0;
+    color: $lavender;
+    font-size: 1.6em;
+    transform: translateY(-50%);
+}
+
+.searchfields-txtSearch {
+    padding-inline: 3em 1.2em;
+    border-radius: 999px;
+}
+
+/* Focus: a gold ring wherever the keyboard is. TV layouts keep their own larger focus styles. */
+.layout-desktop,
+.layout-mobile {
+    .emby-button:focus-visible,
+    .paper-icon-button-light:focus-visible,
+    .emby-tab-button:focus-visible,
+    .listItem:focus-visible,
+    .textActionButton:focus-visible,
+    .emby-checkbox:focus-visible + span + .checkboxOutline,
+    .card .cardScalable:has(:focus-visible) {
+        box-shadow: var(--varro-focus-ring);
+    }
+
+    .textActionButton:focus-visible {
+        border-radius: 4px;
     }
 }
